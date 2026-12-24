@@ -1,0 +1,19 @@
+{
+  "name": "하루 공주 한글",
+  "short_name": "공주 한글",
+  "lang": "ko",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#241536",
+  "theme_color": "#241536",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
