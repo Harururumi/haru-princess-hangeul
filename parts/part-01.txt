@@ -1107,5 +1107,28 @@ function renderGuide(){
 
 saveStars();go("home");
 </script>
-</body>
+<script>/*offline-v2*/
+(function(){if(window.__offlineV2)return;window.__offlineV2=1;
+if(!/^https?:$/.test(location.protocol)||!('serviceWorker' in navigator))return;
+var ASSETS=["./", "index.html", "manifest.webmanifest", "icon.svg", "parts/part-00.txt?v=1.2", "parts/part-01.txt?v=1.2"];
+function pill(t,bg){var d=document.getElementById('offline-pill');
+ if(!d){d=document.createElement('div');d.id='offline-pill';
+  d.style.cssText='position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);transform:translateX(-50%);z-index:2147483647;padding:8px 16px;border-radius:999px;color:#fff;font:700 14px/1.3 ui-rounded,system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35);pointer-events:none;white-space:nowrap;transition:opacity .6s';
+  (document.body||document.documentElement).appendChild(d);}
+ d.textContent=t;d.style.background=bg;d.style.opacity='1';return d;}
+function done(t){var d=pill(t,'#16a34a');setTimeout(function(){d.style.opacity='0';setTimeout(function(){d.remove()},700)},5000);}
+function check(n){if(!('caches' in window))return;
+ Promise.all(ASSETS.map(function(a){return caches.match(a,{ignoreSearch:true})}))
+ .then(function(rs){if(rs.every(Boolean)){done(navigator.onLine?'\u2713 오프라인 준비 완료':'\u2713 오프라인으로 열렸어요');}
+  else if(n<40)setTimeout(function(){check(n+1)},1000);
+  else pill('오프라인 준비가 안 됐어요. 와이파이에서 다시 열어주세요','#dc2626');})
+ .catch(function(){});}
+function start(){pill('오프라인 준비 중\u2026','#475569');
+ navigator.serviceWorker.register('sw.js',{updateViaCache:'none'})
+ .then(function(r){if(r.update)r.update().catch(function(){});
+   return navigator.serviceWorker.ready;})
+ .then(function(){check(0);})
+ .catch(function(){pill('오프라인 준비 실패','#dc2626');});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();</script></body>
 </html>
