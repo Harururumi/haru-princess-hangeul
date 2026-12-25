@@ -1,6 +1,6 @@
 // 오프라인 캐시 v2 (cache-first: 비행기 모드에서 바로 열림)
-const CACHE = 'haru-princess-hangeul-offline-v2';
-const ASSETS = ["./", "index.html", "manifest.webmanifest", "icon.svg", "parts/part-00.txt?v=1.2", "parts/part-01.txt?v=1.2"];
+const CACHE = 'haru-princess-hangeul-offline-v3';
+const ASSETS = ["./", "index.html", "manifest.webmanifest", "icon.svg", "parts/part-00.txt?v=1.2-rail1", "parts/part-01.txt?v=1.2-rail1"];
 self.addEventListener('install', e => {
   e.waitUntil((async () => {
     const c = await caches.open(CACHE);

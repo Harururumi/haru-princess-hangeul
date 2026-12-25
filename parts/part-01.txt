@@ -248,7 +248,7 @@ img{display:block;max-width:100%}
 @media(max-width:480px){.icon-btn{font-size:18px;padding:0 11px;min-width:48px}.star-pill{padding:4px 13px 4px 9px;font-size:19px}.topbar{gap:7px}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition:none!important}}
 </style>
-</head>
+<style>/* Duo right rail clearance 2026-12-25 */@media (min-width:430px) and (max-width:1180px){#app{padding-right:104px!important}}</style></head>
 <body>
 <div id="app">
   <div class="topbar">
